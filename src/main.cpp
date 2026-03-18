@@ -1,5 +1,6 @@
 #include <SDL2/SDL.h>
 
+#include "audio.hpp"
 #include "chip8.hpp"
 #include "display.hpp"
 #include "input.hpp"
@@ -20,6 +21,9 @@ int main(int argc, char *argv[]) {
   if (!display.init()) {
     return 1;
   }
+
+  Audio audio;
+  audio.init(); // non-fatal if audio device is unavailable
 
   Chip8 chip8(argv[1], display);
 
@@ -44,6 +48,9 @@ int main(int argc, char *argv[]) {
     // Run the CPU for one frame's worth of cycles.
     for (int i = 0; i < CYCLES_PER_FRAME; ++i)
       chip8.cycle();
+
+    // Drive the beeper from the sound timer.
+    audio.setPlaying(chip8.isSoundActive());
 
     // Flush the pixel buffer to the screen.
     display.render();

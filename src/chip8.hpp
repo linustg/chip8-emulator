@@ -27,6 +27,9 @@ public:
   /// @param pressed  true on key-down, false on key-up.
   void setKey(uint8_t key, bool pressed);
 
+  /// Returns true while the sound timer is non-zero (i.e. a beep should play).
+  bool isSoundActive() const { return soundTimer > 0; }
+
 private:
   uint8_t  memory[4096]; ///< 4 KB address space; font at 0x000, ROM at 0x200.
   uint8_t  V[16];        ///< General-purpose registers V0–VF.
